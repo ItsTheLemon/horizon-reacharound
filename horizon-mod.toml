@@ -1,0 +1,80 @@
+id = "reacharound"
+name = "Reacharound"
+version = "1.4.2"
+authors = ["spAnser (original)", "ItsTheLemon (Horizon port)"]
+license = "CC-BY-NC-SA-3.0"
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins.
+# Cloth Config's textures and language files (LGPL-3.0, src/cloth).
+namespaces = ["reacharound_cloth"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+description = "Place blocks past the edge you stand on, like in Bedrock Edition. Unofficial Horizon port of Reacharound by spAnser, https://github.com/spAnser/reacharound."
+credits = "Original mod: Reacharound by spAnser, https://modrinth.com/mod/reacharound"
+homepage = "https://github.com/ItsTheLemon/horizon-reacharound"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# PlacementFeature.java's `UseItemCallback.EVENT.register(PlacementFeature::useItem)`. Fabric fires the
+# callback in MultiPlayerGameMode.useItem, after its spectator check; Horizon's MultiPlayerGameMode.useItem
+# is Game::remote_use_item (true = the click ends there, as a SUCCESS ends Minecraft.startUseItem).
+[[native.mixin]]
+id = "use_item_callback"
+target = "horizon_client::game::remote::use_item::Game<'_>::remote_use_item"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/use_item_callback.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hand", ty = "Hand", value = "hand" },
+]
+
+# `Minecraft client` as PlacementFeature.executeReacharound uses it from the callback above
+# (client.player, player.level(), client.gameMode), on Horizon's client Game.
+[[native.module]]
+id = "game_client"
+file = "crates/horizon-client/src/game/network/remote/use_item.rs"
+name = "reacharound_game_client"
+source = "src/mixin/game_client.rs"
+
+# PlacementFeature.canPlace: `player.level().isUnobstructed(block, pos, CollisionContext.empty())` on
+# the client's level. Horizon's level_is_unobstructed reads only a server's level
+# (native_level_world_result); on a client this answers from the level the client shows
+# (native_level_read_world), as the client's Level.isUnobstructed does.
+[[native.mixin]]
+id = "client_level_is_unobstructed"
+target = "horizon_client::game::native_state_shapes::Game<'_>::level_is_unobstructed"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/client_level_is_unobstructed.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "level", ty = "LevelRef", value = "level" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
