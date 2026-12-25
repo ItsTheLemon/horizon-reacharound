@@ -14,6 +14,7 @@ A port of the Fabric mod [Reacharound](https://modrinth.com/mod/reacharound) by 
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [1.4.2-h1](https://github.com/ItsTheLemon/horizon-reacharound/releases/tag/v1.4.2-h1) | [reacharound-1.4.2-h1.hmod](https://github.com/ItsTheLemon/horizon-reacharound/releases/download/v1.4.2-h1/reacharound-1.4.2-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.4.2](https://github.com/ItsTheLemon/horizon-reacharound/releases/tag/v1.4.2) | [reacharound-1.4.2.hmod](https://github.com/ItsTheLemon/horizon-reacharound/releases/download/v1.4.2/reacharound-1.4.2.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.4.2-26.3](https://github.com/ItsTheLemon/horizon-reacharound/releases/tag/v1.4.2-26.3) | [reacharound-1.4.2-26.3.hmod](https://github.com/ItsTheLemon/horizon-reacharound/releases/download/v1.4.2-26.3/reacharound-1.4.2-26.3.hmod) |
 
