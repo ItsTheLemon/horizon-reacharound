@@ -8,7 +8,7 @@ A port of the Fabric mod [Reacharound](https://modrinth.com/mod/reacharound) by 
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The outline past the edge](screenshots/edge.jpg)
+![Bridging forward without looking back at the edge](screenshots/bridge.gif)
 
 ## Download
 
@@ -51,8 +51,8 @@ Reacharound brings that to Java. Walk to the edge, look at the empty space just 
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![The block after one click](screenshots/placed.jpg)
-*The block after one click*
+![The outline shows where the next block goes](screenshots/outline.jpg)
+*The outline shows where the next block goes*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
